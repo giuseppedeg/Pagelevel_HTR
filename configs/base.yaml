@@ -1,0 +1,32 @@
+# configs/base.yaml
+# Shared settings inherited by all model configs
+
+data:
+  raw_dir: ~data/dataset/
+  images_subdir: imgs
+  annotations_txt_subdir: annotations_TXT
+  annotations_pdf_subdir: annotations_PDF
+  processed_dir: ~data/datasets_split/
+  splits:
+    train: 0.80
+    val:   0.10
+    test:  0.10
+  seed: 42
+  # Image extensions to look for (case-insensitive)
+  image_extensions: [".png"]
+  # Annotation preference: "txt" first, fallback to "pdf"
+  annotation_source: txt
+
+metrics:
+  - CER
+  - WER
+
+logging:
+  use_wandb: false
+  use_tensorboard: true
+  log_dir: ~data/outputs/logs
+
+outputs:
+  checkpoints_dir: ~data/outputs/checkpoints
+  predictions_dir: ~data/outputs/predictions
+  reports_dir:     ~data/outputs/reports

@@ -1,0 +1,46 @@
+# configs/trocr_donut.yaml
+# TrOCR  +  Donut  –  page-level baseline
+# Inherits everything from base.yaml; values here override base.
+
+defaults:
+  - base
+
+model:
+  name: trocr_donut
+
+  # ── TrOCR ────────────────────────────────────────────────────────────────
+  trocr:
+    enabled: true
+    checkpoint: microsoft/trocr-base-handwritten  # swap to trocr-large-handwritten|trocr-base-handwritten|trocr-large-printed
+    max_new_tokens: 256                          # max tokens to generate per page
+    # Image processor settings
+    image_size: [224, 224]                       # (H, W) fed to ViT encoder
+
+  # ── Donut ─────────────────────────────────────────────────────────────────
+  donut:
+    enabled: true
+    checkpoint: naver-clova-ix/donut-base
+    task_prompt: "<s_htr>"                       # custom task token registered at fine-tune time
+    max_length: 256
+    image_size: [640, 480]                      # (H, W)  tall pages work better taller
+
+training:
+  epochs: 100
+  batch_size: 1                   # keep low — full pages are large
+  gradient_accumulation_steps: 16  # effective batch = 16
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  fp16: true                      # set false if on CPU / MPS
+  save_total_limit: 3             # keep only the 3 best checkpoints
+  load_best_model_at_end: true
+  metric_for_best_model: cer      # lower is better
+  greater_is_better: false
+  dataloader_num_workers: 2
+
+augmentation:
+  enabled: true
+  random_rotation_degrees: 2      # historical docs can be slightly skewed
+  random_brightness: 0.2
+  random_contrast: 0.2
+  jpeg_compression_prob: 0.3      # simulate scan artefacts

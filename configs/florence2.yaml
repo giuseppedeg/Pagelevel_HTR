@@ -1,0 +1,16 @@
+defaults:
+  - base
+
+model:
+  name: florence2
+  checkpoint: microsoft/Florence-2-base
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+
+training:
+  epochs: 10
+  batch_size: 4
+  learning_rate: 5e-5
+  fp16: true
